@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>امتحان إلكتروني في الصرف</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(214, 158, 46, 0.18), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(120, 53, 15, 0.18), transparent 26%),
+        linear-gradient(135deg, #f7f1df 0%, #efe4c9 45%, #e8d7b4 100%);
+      color: #2c2417;
+    }
+    .paper-texture {
+      background-image:
+        linear-gradient(rgba(107, 70, 25, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(107, 70, 25, 0.04) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .appear {
+      animation: riseIn 0.7s ease forwards;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .appear.delay-1 { animation-delay: 0.08s; }
+    .appear.delay-2 { animation-delay: 0.16s; }
+    .appear.delay-3 { animation-delay: 0.24s; }
+    .appear.delay-4 { animation-delay: 0.32s; }
+    .appear.delay-5 { animation-delay: 0.40s; }
+    @keyframes riseIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .question-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .question-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(92, 63, 22, 0.10);
+    }
+    .custom-radio:checked,
+    .custom-checkbox:checked {
+      accent-color: #8a5a18;
+    }
+    textarea, input[type="text"] {
+      outline: none;
+    }
+    textarea:focus, input[type="text"]:focus {
+      box-shadow: 0 0 0 3px rgba(138, 90, 24, 0.18);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto paper-texture">
+   <header class="w-full px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+    <div class="max-w-5xl mx-auto">
+     <div id="heroCard" class="appear rounded-[28px] border border-amber-900/20 bg-[#fffaf0]/90 backdrop-blur-sm shadow-[0_20px_60px_rgba(80,55,20,0.16)] overflow-hidden">
+      <div class="p-6 sm:p-8 lg:p-10">
+       <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl">
+         <div class="inline-flex items-center gap-2 rounded-full border border-amber-900/15 bg-amber-100/70 px-3 py-1 text-sm font-semibold text-amber-900"><i data-lucide="scroll-text" class="w-4 h-4"></i> <span>امتحان إلكتروني تفاعلي</span>
+         </div>
+         <h1 id="examTitle" class="mt-4 text-3xl sm:text-4xl font-extrabold leading-tight text-[#3a2d1b]">امتحان مادة الصرف للصف الأول الثانوي الأزهري</h1>
+         <p id="examSubtitle" class="mt-3 text-base sm:text-lg leading-8 text-[#5a4a33]">أجب عن الأسئلة بنفسك ثم اضغط على زر الإرسال لإرسال إجاباتك إلى المعلم عبر واتساب دون إظهار نموذج الإجابة.</p>
+        </div>
+        <div class="rounded-3xl border border-amber-900/15 bg-gradient-to-br from-[#8a5a18] to-[#5b3a10] p-5 text-[#fff8ec] min-w-[260px]">
+         <div class="text-sm opacity-90">
+          إعداد
+         </div>
+         <div id="teacherName" class="mt-1 text-xl font-bold">
+          المعلم
+         </div>
+         <div class="mt-4 flex items-center gap-3 text-sm opacity-95"><i data-lucide="send" class="w-4 h-4"></i> <span>تُرسل الإجابات مباشرة في رسالة جاهزة</span>
+         </div>
+         <div class="mt-3 flex items-center gap-3 text-sm opacity-95"><i data-lucide="shield-check" class="w-4 h-4"></i> <span>لا يتم عرض الإجابات النموذجية للطالب</span>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="h-2 bg-gradient-to-r from-[#8a5a18] via-[#d6ae5a] to-[#5b3a10]"></div>
+     </div>
+    </div>
+   </header>
+   <main class="w-full px-4 sm:px-6 lg:px-8 pb-8">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
+     <section class="space-y-6">
+      <form id="examForm" class="space-y-6">
+       <section class="appear delay-1 question-card rounded-[26px] border border-amber-900/15 bg-[#fffdf7]/92 p-5 sm:p-6 shadow-[0_12px_30px_rgba(80,55,20,0.08)]">
+        <h2 class="text-xl font-bold text-[#3a2d1b] mb-4">بيانات الطالب</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+         <div><label id="studentNameLabel" for="studentName" class="block mb-2 font-semibold text-[#4d3c25]">اسم الطالب</label> <input id="studentName" name="studentName" type="text" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3 text-[#2c2417] placeholder:text-[#9d8a68]" placeholder="اكتب اسمك هنا">
+         </div>
+         <div><label id="studentClassLabel" for="studentClass" class="block mb-2 font-semibold text-[#4d3c25]">الصف / الفصل</label> <input id="studentClass" name="studentClass" type="text" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3 text-[#2c2417] placeholder:text-[#9d8a68]" placeholder="مثال: 1 ثانوي / أ">
+         </div>
+        </div>
+       </section>
+       <section class="appear delay-2 question-card rounded-[26px] border border-amber-900/15 bg-[#fffdf7]/92 p-5 sm:p-6 shadow-[0_12px_30px_rgba(80,55,20,0.08)]">
+        <h2 class="text-xl font-bold text-[#3a2d1b] mb-5">السؤال الأول: اختر الإجابة الصحيحة</h2>
+        <fieldset class="mb-6"><legend class="font-semibold text-[#4d3c25] mb-3">أ- الجملة المشتملة على فعل لازم:</legend>
+         <div class="space-y-3"><label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1a" value="حفظ محمد القرآن"> <span>حفِظَ محمدٌ القرآن.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1a" value="ذهب محمد إلى المعهد مبكرًا"> <span>ذهب محمدٌ إلى المعهد مبكرًا.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1a" value="أعلم محمد أصدقاءه القرآن ميسرًا"> <span>أعلمَ محمدٌ أصدقاءَهُ القرآنَ مُيسرًا.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1a" value="سأل المؤمن الله السداد"> <span>سأل المؤمنُ اللهَ السدادَ.</span> </label>
+         </div>
+        </fieldset>
+        <fieldset class="mb-6"><legend class="font-semibold text-[#4d3c25] mb-3">ب- الجملة المشتملة على فعل متعدٍ:</legend>
+         <div class="space-y-3"><label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1b" value="علمت زيدًا المسألة"> <span>علمتُ زيدًا المسألة.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1b" value="فرح محمد بالجائزة"> <span>فرح محمدٌ بالجائزة.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1b" value="جلس محمد"> <span>جلس محمد.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1b" value="خرج محمد"> <span>خرج محمد.</span> </label>
+         </div>
+        </fieldset>
+        <fieldset class="mb-6"><legend class="font-semibold text-[#4d3c25] mb-3">ج- يصير الفعل اللازم متعديًا بـ:</legend>
+         <div class="space-y-3"><label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1c" value="زيادة الهمزة والسين والتاء"> <span>زيادة الهمزة والسين والتاء.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1c" value="التضمين النحوي"> <span>التضمين النحوي.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1c" value="إسقاط حرف الجر"> <span>إسقاط حرف الجر.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1c" value="جميع ما سبق"> <span>جميع ما سبق.</span> </label>
+         </div>
+        </fieldset>
+        <fieldset><legend class="font-semibold text-[#4d3c25] mb-3">د- من أسباب لزوم الفعل المتعدي:</legend>
+         <div class="space-y-3"><label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1d" value="التضمين"> <span>التضمين.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1d" value="زيادة الهمزة والسين والتاء"> <span>زيادة الهمزة والسين والتاء.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1d" value="التحويل"> <span>التحويل.</span> </label> <label class="flex items-start gap-3 rounded-2xl border border-amber-900/10 bg-white px-4 py-3 cursor-pointer"> <input class="custom-radio mt-1" type="radio" name="q1d" value="كل من 1 و3"> <span>كل من (1، 3).</span> </label>
+         </div>
+        </fieldset>
+       </section>
+       <section class="appear delay-3 question-card rounded-[26px] border border-amber-900/15 bg-[#fffdf7]/92 p-5 sm:p-6 shadow-[0_12px_30px_rgba(80,55,20,0.08)]">
+        <h2 class="text-xl font-bold text-[#3a2d1b] mb-5">السؤال الثاني: ضع (✓) أو (✗)</h2>
+        <div class="space-y-4">
+         <div><label for="q2a" class="block font-semibold mb-2 text-[#4d3c25]">أ- للفعل المتعدي خمس صور.</label> <input id="q2a" name="q2a" type="text" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3" placeholder="اكتب: ✓ أو ✗">
+         </div>
+         <div><label for="q2b" class="block font-semibold mb-2 text-[#4d3c25]">ب- الفعل اللازم قد يتعدى بالتضعيف.</label> <input id="q2b" name="q2b" type="text" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3" placeholder="اكتب: ✓ أو ✗">
+         </div>
+         <div><label for="q2c" class="block font-semibold mb-2 text-[#4d3c25]">ج- الفعل اللازم قد يتعدى بتأخير الفعل عن معموله.</label> <input id="q2c" name="q2c" type="text" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3" placeholder="اكتب: ✓ أو ✗">
+         </div>
+         <div><label for="q2d" class="block font-semibold mb-2 text-[#4d3c25]">د- الفعل اللازم قد يتعدى بالمطاوعة.</label> <input id="q2d" name="q2d" type="text" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3" placeholder="اكتب: ✓ أو ✗">
+         </div>
+         <div><label for="q2e" class="block font-semibold mb-2 text-[#4d3c25]">هـ- الفعل اللازم قد يتعدى بزيادة الهمزة والسين والتاء.</label> <input id="q2e" name="q2e" type="text" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3" placeholder="اكتب: ✓ أو ✗">
+         </div>
+         <div><label for="q2f" class="block font-semibold mb-2 text-[#4d3c25]">و- الفعل المتعدي لا يكون لازمًا.</label> <input id="q2f" name="q2f" type="text" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3" placeholder="اكتب: ✓ أو ✗">
+         </div>
+         <div><label for="q2g" class="block font-semibold mb-2 text-[#4d3c25]">ز- الفعل الذي على وزن (افعلل) يأتي لازمًا ومتعديًا.</label> <input id="q2g" name="q2g" type="text" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3" placeholder="اكتب: ✓ أو ✗">
+         </div>
+        </div>
+       </section>
+       <section class="appear delay-4 question-card rounded-[26px] border border-amber-900/15 bg-[#fffdf7]/92 p-5 sm:p-6 shadow-[0_12px_30px_rgba(80,55,20,0.08)]">
+        <h2 class="text-xl font-bold text-[#3a2d1b] mb-5">السؤال الثالث: من الفقرة</h2>
+        <div class="rounded-2xl border border-amber-900/10 bg-amber-50/80 p-4 sm:p-5 text-[#4b3b24] leading-8">
+         خرجت في نزهة إلى الحقول؛ لأرفه عن نفسي؛ فإذا النبات قد اخضر، والهواء قد جمل، فتجولت بين أرجائها الفاتنة التي اطمأن بها فؤادي، وانشرح لها صدري، ونويت أن أكرر الزيارة أنا وأصدقائي.
+        </div>
+        <div class="mt-5 space-y-4">
+         <div><label for="q3a" class="block font-semibold mb-2 text-[#4d3c25]">أ- زن الكلمات الآتية: (جمل - الفاتنة - ونويت)</label> <textarea id="q3a" name="q3a" rows="4" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3" placeholder="اكتب الأوزان هنا"></textarea>
+         </div>
+         <div><label for="q3b" class="block font-semibold mb-2 text-[#4d3c25]">ب- كيف تكشف في معجمك عن: (حقول - نبات - اطمأن)</label> <textarea id="q3b" name="q3b" rows="4" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3" placeholder="اكتب الإجابة هنا"></textarea>
+         </div>
+         <div><label for="q3c1" class="block font-semibold mb-2 text-[#4d3c25]">1- استخرج فعلاً لازمًا، وبين سبب لزومه</label> <textarea id="q3c1" name="q3c1" rows="3" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+         <div><label for="q3c2" class="block font-semibold mb-2 text-[#4d3c25]">2- استخرج فعلاً متعديًا، واذكر مفعوله</label> <textarea id="q3c2" name="q3c2" rows="3" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+         <div><label for="q3c3" class="block font-semibold mb-2 text-[#4d3c25]">3- كلمة لا يدخلها التصريف مع التعليل</label> <textarea id="q3c3" name="q3c3" rows="3" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+         <div><label for="q3c4" class="block font-semibold mb-2 text-[#4d3c25]">4- كلمة يدخلها التصريف مع التعليل</label> <textarea id="q3c4" name="q3c4" rows="3" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+         <div><label for="q3c5" class="block font-semibold mb-2 text-[#4d3c25]">5- فعلاً رباعيًا مزيدًا بحرفين</label> <textarea id="q3c5" name="q3c5" rows="2" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+         <div><label for="q3c6" class="block font-semibold mb-2 text-[#4d3c25]">6- فعلاً ثلاثيًا مزيدًا بحرفين</label> <textarea id="q3c6" name="q3c6" rows="2" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+         <div><label for="q3c7" class="block font-semibold mb-2 text-[#4d3c25]">7- فعلاً متصرفًا</label> <textarea id="q3c7" name="q3c7" rows="2" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+        </div>
+       </section>
+       <section class="appear delay-5 question-card rounded-[26px] border border-amber-900/15 bg-[#fffdf7]/92 p-5 sm:p-6 shadow-[0_12px_30px_rgba(80,55,20,0.08)]">
+        <h2 class="text-xl font-bold text-[#3a2d1b] mb-5">السؤال الرابع إلى الثامن</h2>
+        <div class="space-y-5">
+         <div><label for="q4" class="block font-semibold mb-2 text-[#4d3c25]">س4: اجعل الأفعال: (تعزم - فرح - ذهب - مرَّ) أفعالاً متعدية في جمل مفيدة.</label> <textarea id="q4" name="q4" rows="5" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+         <div><label for="q5" class="block font-semibold mb-2 text-[#4d3c25]">س5: اجعل الفعل اللازم متعديًا، والفعل المتعدي لازمًا فيما يأتي.:أ-نويت الغسل
+ب-استعذبت الحديث
+ج-ذهب محمد إلى المعهد مبكرًا
+د-جالس محمد العلماء</label> <textarea id="q5" name="q5" rows="6" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+         <div><label for="q6" class="block font-semibold mb-2 text-[#4d3c25]">س6: مثّل لما يأتي في جمل مفيدة. </label> <textarea id="q6" name="q6" rows="7" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+         <div><label for="q7" class="block font-semibold mb-2 text-[#4d3c25]">س7: اذكر المصطلح الصرفي لما يأتي.</label> <textarea id="q7" name="q7" rows="5" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+         <div><label for="q8" class="block font-semibold mb-2 text-[#4d3c25]">س8: علل لما يأتي.</label> <textarea id="q8" name="q8" rows="8" class="w-full rounded-2xl border border-amber-900/15 bg-white px-4 py-3"></textarea>
+         </div>
+        </div>
+       </section>
+       <section class="rounded-[26px] border border-amber-900/15 bg-[#5b3a10] text-white p-5 sm:p-6 shadow-[0_18px_40px_rgba(80,55,20,0.22)]">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+         <div>
+          <h2 class="text-xl font-bold">إرسال الإجابات</h2>
+          <p class="mt-2 text-white/85 leading-7">عند الضغط على الزر سيتم فتح واتساب برسالة جاهزة تحتوي على بيانات الطالب وكل إجاباته ليقوم بإرسالها إلى المعلم.</p>
+         </div><button id="sendButton" type="submit" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#d6ae5a] px-6 py-3 text-[#3b2a11] font-extrabold hover:brightness-105 focus:outline-none focus:ring-4 focus:ring-[#f3dfaa]/40 transition disabled:opacity-60 disabled:cursor-not-allowed"> <i data-lucide="message-circle" class="w-5 h-5"></i> <span id="submitButtonText">إرسال الإجابات للمعلم</span> </button>
+        </div>
+        <p id="statusMessage" class="mt-4 text-sm text-[#f8e8bf] min-h-[24px]"></p>
+       </section>
+      </form>
+     </section>
+     <aside class="space-y-6">
+      <section class="appear delay-2 rounded-[26px] border border-amber-900/15 bg-[#fffdf7]/92 p-5 shadow-[0_12px_30px_rgba(80,55,20,0.08)] sticky top-4">
+       <h2 class="text-lg font-bold text-[#3a2d1b]">تعليمات سريعة</h2>
+       <ul class="mt-4 space-y-3 text-sm leading-7 text-[#5a4a33]">
+        <li class="flex gap-3"><i data-lucide="pen-square" class="w-4 h-4 mt-1 text-[#8a5a18]"></i><span>اكتب اسم الطالب والصف أولًا.</span></li>
+        <li class="flex gap-3"><i data-lucide="circle-check-big" class="w-4 h-4 mt-1 text-[#8a5a18]"></i><span>أجب عن الأسئلة مباشرة داخل الخانات.</span></li>
+        <li class="flex gap-3"><i data-lucide="eye-off" class="w-4 h-4 mt-1 text-[#8a5a18]"></i><span>لا يتم إظهار الإجابات الصحيحة داخل الصفحة.</span></li>
+        <li class="flex gap-3"><i data-lucide="smartphone" class="w-4 h-4 mt-1 text-[#8a5a18]"></i><span>زر الإرسال يفتح واتساب برسالة جاهزة للمعلم.</span></li>
+       </ul>
+       <div class="mt-5 rounded-2xl border border-amber-900/10 bg-amber-50 p-4">
+        <div class="text-sm font-bold text-[#4d3c25]">
+        </div>
+      </section>
+     </aside>
+    </div>
+   </main>
+   <footer class="w-full px-4 sm:px-6 lg:px-8 pb-8">
+    <div class="max-w-5xl mx-auto">
+     <p id="footerNote" class="text-center text-sm text-[#6e5d44]">بالتوفيق لجميع الطلاب.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#efe4c9",
+      surface_color: "#fffdf7",
+      text_color: "#2c2417",
+      primary_action_color: "#d6ae5a",
+      secondary_action_color: "#8a5a18",
+      font_family: "Cairo",
+      font_size: 18,
+      exam_title: "امتحان مادة الصرف للصف الأول الثانوي الأزهري",
+      exam_subtitle: "أجب عن الأسئلة بنفسك ثم اضغط على زر الإرسال لإرسال إجاباتك إلى المعلم عبر واتساب دون إظهار نموذج الإجابة.",
+      teacher_name: "المعلم",
+      whatsapp_number: "201515474939",
+      student_name_label: "اسم الطالب",
+      student_class_label: "الصف / الفصل",
+      submit_button_text: "إرسال الإجابات للمعلم",
+      footer_note: "بالتوفيق لجميع الطلاب."
+    };
+
+    const elements = {
+      app: document.getElementById("app"),
+      heroCard: document.getElementById("heroCard"),
+      examTitle: document.getElementById("examTitle"),
+      examSubtitle: document.getElementById("examSubtitle"),
+      teacherName: document.getElementById("teacherName"),
+      studentNameLabel: document.getElementById("studentNameLabel"),
+      studentClassLabel: document.getElementById("studentClassLabel"),
+      submitButtonText: document.getElementById("submitButtonText"),
+      footerNote: document.getElementById("footerNote"),
+      sendButton: document.getElementById("sendButton"),
+      statusMessage: document.getElementById("statusMessage")
+    };
+
+    function getConfigValue(config, key) {
+      return config && config[key] !== undefined && config[key] !== "" ? config[key] : defaultConfig[key];
+    }
+
+    async function applyConfig(config) {
+      const backgroundColor = getConfigValue(config, "background_color");
+      const surfaceColor = getConfigValue(config, "surface_color");
+      const textColor = getConfigValue(config, "text_color");
+      const primaryActionColor = getConfigValue(config, "primary_action_color");
+      const secondaryActionColor = getConfigValue(config, "secondary_action_color");
+      const fontFamily = getConfigValue(config, "font_family");
+      const baseSize = Number(getConfigValue(config, "font_size")) || defaultConfig.font_size;
+
+      document.body.style.background = `
+        radial-gradient(circle at top right, rgba(214, 158, 46, 0.18), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(120, 53, 15, 0.18), transparent 26%),
+        linear-gradient(135deg, ${backgroundColor} 0%, #efe4c9 45%, #e8d7b4 100%)
+      `;
+      document.body.style.color = textColor;
+      document.body.style.fontFamily = `${fontFamily}, "Cairo", sans-serif`;
+
+      elements.heroCard.style.backgroundColor = surfaceColor;
+      elements.examTitle.textContent = getConfigValue(config, "exam_title");
+      elements.examSubtitle.textContent = getConfigValue(config, "exam_subtitle");
+      elements.teacherName.textContent = getConfigValue(config, "teacher_name");
+      elements.studentNameLabel.textContent = getConfigValue(config, "student_name_label");
+      elements.studentClassLabel.textContent = getConfigValue(config, "student_class_label");
+      elements.submitButtonText.textContent = getConfigValue(config, "submit_button_text");
+      elements.footerNote.textContent = getConfigValue(config, "footer_note");
+
+      elements.examTitle.style.color = textColor;
+      elements.examTitle.style.fontFamily = `${fontFamily}, "Cairo", sans-serif`;
+      elements.examTitle.style.fontSize = `${baseSize * 2}px`;
+
+      elements.examSubtitle.style.color = textColor;
+      elements.examSubtitle.style.fontFamily = `${fontFamily}, "Cairo", sans-serif`;
+      elements.examSubtitle.style.fontSize = `${baseSize}px`;
+
+      document.querySelectorAll("h2").forEach((el) => {
+        el.style.fontFamily = `${fontFamily}, "Cairo", sans-serif`;
+        el.style.fontSize = `${baseSize * 1.25}px`;
+        el.style.color = textColor;
+      });
+
+      document.querySelectorAll("label, legend, p, li, span, textarea, input").forEach((el) => {
+        el.style.fontFamily = `${fontFamily}, "Cairo", sans-serif`;
+      });
+
+      document.querySelectorAll("textarea, input[type='text']").forEach((el) => {
+        el.style.fontSize = `${baseSize}px`;
+        el.style.color = textColor;
+      });
+
+      document.querySelectorAll(".question-card").forEach((card) => {
+        card.style.backgroundColor = surfaceColor;
+      });
+
+      elements.sendButton.style.backgroundColor = primaryActionColor;
+      elements.sendButton.style.color = textColor;
+      elements.teacherName.parentElement.style.background = `linear-gradient(135deg, ${secondaryActionColor}, #5b3a10)`;
+      elements.footerNote.style.color = secondaryActionColor;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          await applyConfig(config);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => getConfigValue(config, "background_color"),
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => getConfigValue(config, "surface_color"),
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => getConfigValue(config, "text_color"),
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => getConfigValue(config, "primary_action_color"),
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => getConfigValue(config, "secondary_action_color"),
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => getConfigValue(config, "font_family"),
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => Number(getConfigValue(config, "font_size")),
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["exam_title", getConfigValue(config, "exam_title")],
+          ["exam_subtitle", getConfigValue(config, "exam_subtitle")],
+          ["teacher_name", getConfigValue(config, "teacher_name")],
+          ["whatsapp_number", getConfigValue(config, "whatsapp_number")],
+          ["student_name_label", getConfigValue(config, "student_name_label")],
+          ["student_class_label", getConfigValue(config, "student_class_label")],
+          ["submit_button_text", getConfigValue(config, "submit_button_text")],
+          ["footer_note", getConfigValue(config, "footer_note")]
+        ])
+      });
+    } else {
+      applyConfig(defaultConfig);
+    }
+
+    function getFieldValue(name) {
+      const field = document.querySelector(`[name="${name}"]`);
+      if (!field) return "";
+      if (field.type === "radio") {
+        const checked = document.querySelector(`[name="${name}"]:checked`);
+        return checked ? checked.value : "";
+      }
+      return field.value.trim();
+    }
+
+    document.getElementById("examForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const config = window.elementSdk && window.elementSdk.config ? window.elementSdk.config : defaultConfig;
+      const phone = (getConfigValue(config, "whatsapp_number") || "").replace(/\D/g, "");
+      const studentName = getFieldValue("studentName");
+      const studentClass = getFieldValue("studentClass");
+
+      if (!phone) {
+        elements.statusMessage.textContent = "من فضلك أضيفي رقم واتساب المعلم من لوحة التعديل أولًا.";
+        return;
+      }
+
+      if (!studentName) {
+        elements.statusMessage.textContent = "من فضلك اكتب اسم الطالب قبل الإرسال.";
+        return;
+      }
+
+      elements.statusMessage.textContent = "جاري تجهيز رسالة واتساب...";
+
+      const answers = [
+        `عنوان الامتحان: ${getConfigValue(config, "exam_title")}`,
+        `اسم الطالب: ${studentName}`,
+        `الصف / الفصل: ${studentClass || "-"}`,
+        ``,
+        `س1-أ: ${getFieldValue("q1a") || "-"}`,
+        `س1-ب: ${getFieldValue("q1b") || "-"}`,
+        `س1-ج: ${getFieldValue("q1c") || "-"}`,
+        `س1-د: ${getFieldValue("q1d") || "-"}`,
+        ``,
+        `س2-أ: ${getFieldValue("q2a") || "-"}`,
+        `س2-ب: ${getFieldValue("q2b") || "-"}`,
+        `س2-ج: ${getFieldValue("q2c") || "-"}`,
+        `س2-د: ${getFieldValue("q2d") || "-"}`,
+        `س2-هـ: ${getFieldValue("q2e") || "-"}`,
+        `س2-و: ${getFieldValue("q2f") || "-"}`,
+        `س2-ز: ${getFieldValue("q2g") || "-"}`,
+        ``,
+        `س3-أ: ${getFieldValue("q3a") || "-"}`,
+        `س3-ب: ${getFieldValue("q3b") || "-"}`,
+        `س3-1: ${getFieldValue("q3c1") || "-"}`,
+        `س3-2: ${getFieldValue("q3c2") || "-"}`,
+        `س3-3: ${getFieldValue("q3c3") || "-"}`,
+        `س3-4: ${getFieldValue("q3c4") || "-"}`,
+        `س3-5: ${getFieldValue("q3c5") || "-"}`,
+        `س3-6: ${getFieldValue("q3c6") || "-"}`,
+        `س3-7: ${getFieldValue("q3c7") || "-"}`,
+        ``,
+        `س4: ${getFieldValue("q4") || "-"}`,
+        `س5: ${getFieldValue("q5") || "-"}`,
+        `س6: ${getFieldValue("q6") || "-"}`,
+        `س7: ${getFieldValue("q7") || "-"}`,
+        `س8: ${getFieldValue("q8") || "-"}`
+      ];
+
+      const message = answers.join("\n");
+      const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+      elements.statusMessage.textContent = "تم تجهيز الرسالة. سيفتح واتساب الآن.";
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e41f0e6e010ad9d',t:'MTc3NDgxOTQ2Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
